@@ -6,9 +6,16 @@ sudo apt install -y gnome-shell-extension-manager
 # 新窗口居中（大小仍由各应用自己决定）
 gsettings set org.gnome.mutter center-new-windows true
 
-# 在 Extension Manager 里安装以下扩展：
-#   - AppIndicator and KStatusNotifierItem Support（托盘图标）
+# Ubuntu 26.04 的 gnome-shell-ubuntu-extensions 已自带：
+#   - Ubuntu Dock（Dash to Dock 的 Ubuntu 分支）
+#   - AppIndicator（托盘图标）
+#   - Tiling Assistant（窗口平铺）
+#   - Desktop Icons NG
+# 所以只需在 Extension Manager 里额外安装：
 #   - Just Perfection（隐藏/调整 GNOME 界面元素）
 #   - Blur my Shell（毛玻璃）
-#   - Dash to Dock（可配置 dock；Ubuntu 自带 Ubuntu Dock 可先停用）
-#   - Tiling Assistant（增强窗口平铺）
+# 不要再装独立版 Dash to Dock，会和 Ubuntu Dock 冲突
+# Dock 可在「设置 → Ubuntu Desktop → Dock」调整，或用 gsettings：
+#   gsettings set org.gnome.shell.extensions.dash-to-dock dock-position BOTTOM
+#   gsettings set org.gnome.shell.extensions.dash-to-dock extend-height false
+#   gsettings set org.gnome.shell.extensions.dash-to-dock click-action 'minimize'
