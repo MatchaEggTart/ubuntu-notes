@@ -5,7 +5,7 @@ set -euo pipefail
 # 项目：OpenGamingCollective/asusctl
 # Ubuntu 26.04 通过 ublue-os Homebrew tap 安装，系统内核 7.0 已自带 asus-armoury。
 # 功能：电池充电上限、风扇曲线、性能模式、GPU MUX、键盘背光等。
-# 用法：./04_Hardware/14_ASUS_Control.sh [电池充电上限 20-100，默认 60]
+# 用法：./08_Hardware/02_ASUS_Control.sh [电池充电上限 20-100，默认 60]
 LIMIT="${1:-60}"
 
 if ! [[ "$LIMIT" =~ ^[0-9]+$ ]] || [ "$LIMIT" -lt 20 ] || [ "$LIMIT" -gt 100 ]; then
@@ -13,9 +13,9 @@ if ! [[ "$LIMIT" =~ ^[0-9]+$ ]] || [ "$LIMIT" -lt 20 ] || [ "$LIMIT" -gt 100 ]; 
     exit 1
 fi
 
-# Homebrew 由 00_System/03_homebrew.sh 安装
+# Homebrew 由 01_System/04_homebrew.sh 安装
 if ! command -v brew >/dev/null 2>&1; then
-    echo "未找到 brew，请先运行 00_System/03_homebrew.sh。" >&2
+    echo "未找到 brew，请先运行 01_System/04_homebrew.sh。" >&2
     exit 1
 fi
 

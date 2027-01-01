@@ -2,9 +2,10 @@
 set -euo pipefail
 
 # 天选3（ASUS TUF Gaming F15 FX507ZR）设置电池充电上限
+# 备选方案：与 02_ASUS_Control.sh（asusctl）二选一，不要同时使用。
 # Windows 下 MyASUS 的设置不会同步到 Linux；内核 asus-wmi 提供
 # /sys/class/power_supply/BAT*/charge_control_end_threshold 接口。
-# 用法: ./04_Hardware/optional_ASUS_Battery_Limit.sh [20-100，默认 60]
+# 用法: ./08_Hardware/03_ASUS_Battery_Limit.sh [20-100，默认 60]
 LIMIT="${1:-60}"
 
 if ! [[ "$LIMIT" =~ ^[0-9]+$ ]] || [ "$LIMIT" -lt 20 ] || [ "$LIMIT" -gt 100 ]; then
@@ -35,7 +36,7 @@ fi
 # 写入 udev 规则：开机时内核注册电池设备后自动设置上限，重启后继续生效
 rule="/etc/udev/rules.d/60-asus-battery-charge-limit.rules"
 "${SUDO[@]}" tee "$rule" >/dev/null <<EOF
-# ASUS 电池充电上限（由 optional_ASUS_Battery_Limit.sh 生成）
+# ASUS 电池充电上限（由 03_ASUS_Battery_Limit.sh 生成）
 ACTION=="add", SUBSYSTEM=="power_supply", KERNEL=="BAT*", ATTR{charge_control_end_threshold}=="*", ATTR{charge_control_end_threshold}="$LIMIT"
 EOF
 

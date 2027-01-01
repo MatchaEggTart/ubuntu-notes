@@ -3,8 +3,8 @@ set -euo pipefail
 
 # 安装 nvm（Node Version Manager）并配置 bash/zsh 懒加载
 # 用法：
-#   ./07_Development/02_install_nvm.sh          # 安装 nvm 并安装 Node LTS（默认）
-#   ./07_Development/02_install_nvm.sh 22       # 安装指定大版本 / 版本号
+#   ./06_Development/02_install_nvm.sh          # 安装 nvm 并安装 Node LTS（默认）
+#   ./06_Development/02_install_nvm.sh 22       # 安装指定大版本 / 版本号
 # 如果 GitHub 或 nodejs.org 下载慢，可先开启代理：
 #   export http_proxy=http://127.0.0.1:1080 https_proxy=http://127.0.0.1:1080
 NODE_VERSION="${1:-lts/*}"

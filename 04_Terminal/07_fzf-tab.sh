@@ -3,7 +3,7 @@ set -euo pipefail
 
 # 对应 arch-notes/12_Terminal/06_fzf-tab.sh
 # fzf-tab：把 zsh 的 Tab 补全菜单换成 fzf 模糊搜索
-# 需要先运行 02_install_ohmyzsh.sh；fzf 由 04_fzf.sh 安装。
+# 需要先运行 03_install_ohmyzsh.sh；fzf 由 05_fzf.sh 安装。
 #
 # 原 Arch 脚本只克隆 fzf-tab，但 Dotfiles 的 .zshrc 插件列表是：
 #   plugins=(git fzf zsh-autosuggestions fzf-tab zsh-syntax-highlighting)
@@ -12,7 +12,7 @@ set -euo pipefail
 # 插件顺序：fzf-tab 放在其他补全插件之后，zsh-syntax-highlighting 保持在最后。
 
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
-    echo "请先运行 02_install_ohmyzsh.sh 安装 Oh My Zsh。" >&2
+    echo "请先运行 03_install_ohmyzsh.sh 安装 Oh My Zsh。" >&2
     exit 1
 fi
 

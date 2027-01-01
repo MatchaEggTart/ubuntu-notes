@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # 安装 QQMusic（已安装则跳过）；默认使用 Downloads 里的安装包
-# 用法: ./05_Apps/15_QQMusic.sh [qqmusic_*.deb 路径]
+# 用法: ./11_Apps/01_QQMusic.sh [qqmusic_*.deb 路径]
 deb="${1:-$HOME/Downloads/qqmusic_1.1.8_amd64.deb}"
 
 if ! dpkg -s qqmusic >/dev/null 2>&1; then

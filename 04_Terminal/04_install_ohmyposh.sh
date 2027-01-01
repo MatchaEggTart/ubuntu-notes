@@ -3,9 +3,9 @@ set -euo pipefail
 
 # 对应 arch-notes/12_Terminal/03_install_ohmyposh.sh
 # Arch 用 paru 安装 oh-my-posh；Ubuntu 官方源没有该包，使用 Homebrew 安装
-# （需先运行 00_System/03_homebrew.sh）
+# （需先运行 01_System/04_homebrew.sh）
 if ! command -v brew >/dev/null 2>&1; then
-    echo "未找到 brew，请先运行 00_System/03_homebrew.sh。" >&2
+    echo "未找到 brew，请先运行 01_System/04_homebrew.sh。" >&2
     exit 1
 fi
 

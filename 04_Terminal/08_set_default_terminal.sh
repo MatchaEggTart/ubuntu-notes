@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # 把 kitty 设为 Ubuntu 26.04 GNOME 的默认终端
-# 需要先运行 00_kitty.sh 安装 kitty。
+# 需要先运行 01_kitty.sh 安装 kitty。
 #
 # Ubuntu 26.04 的 GNOME 默认终端由 xdg-terminal-exec 选择：
 #   1. 在用户配置目录写 xdg-terminals.list（列出 kitty.desktop）
@@ -10,7 +10,7 @@ set -euo pipefail
 #   3. 确认 GNOME 的 default-applications.terminal 使用 xdg-terminal-exec
 
 if ! command -v kitty >/dev/null 2>&1; then
-    echo "未找到 kitty，请先运行 00_kitty.sh 安装 kitty。" >&2
+    echo "未找到 kitty，请先运行 01_kitty.sh 安装 kitty。" >&2
     exit 1
 fi
 
