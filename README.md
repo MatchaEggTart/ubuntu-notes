@@ -17,6 +17,7 @@ Ubuntu 26.04 配置脚本：从安装好 Ubuntu Live 开始，按阶段目录一
 | `03_set_local_time.sh` | 设置 RTC 为本地时间并开启 NTP 同步 |
 | `04_homebrew.sh` | 安装 Homebrew 并写入 bash/zsh 的 PATH；之后新开终端生效 |
 | `05_disable_networkd_wait.sh` | 关闭 `systemd-networkd-wait-online`，减少开机等待 |
+| `06_disable_grub_memtest.sh` | 通过 `GRUB_DISABLE_MEMTEST=true` 隐藏 GRUB 菜单里的 Memory test 条目并重新生成 GRUB 配置 |
 
 ## 02_Desktop
 
